@@ -25,6 +25,7 @@ Primary metric: **strict `mcb` build validity** (with `VBS-2`, `shape_iou_best`,
 - **Secondary `effort=low T=1` (seed 0, `n=218`):** valid `0.8349` → **`0.8899`** (`+5.5pp`), VBS-2 `0.3515` → `0.3705`
 - **General capability floor check (60 items, `T=0`):** `60/60 (1.000)` → `60/60 (1.000)`
 - **Door prompt ablation on base (300 asks, half-door error rate):** `0.0980` → `0.0070` (`-93%`, zero training cost)
+- **Final experiment `v5e-c120` dev gate (`105×2`, `prompt_v2.md`):** valid `0.8190` → `0.8429` (`+2.4pp`), thinking `589.5` → `618.0` words (`0%` loops, `60/60` general — confirming our `think_loss.py` fix), but `room_hollow` `0.311` → `0.300` & `outside_valid` `0.533` → `0.522` (`GATE FAIL` → shipped `v3-c134`)
 
 ## How to reproduce
 

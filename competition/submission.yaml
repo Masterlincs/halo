@@ -59,6 +59,7 @@ result:
     - {label: "Secondary: effort=low T=1 builds VBS-2 (seed 0, n=218)", baseline: 0.3515, value: 0.3705}
     - {label: "General capability floor check (60 items, T=0)", baseline: 1.0000, value: 1.0000}
     - {label: "Door prompt ablation on base (300 design asks, half-door error rate, lower better)", baseline: 0.0980, value: 0.0070}
+    - {label: "Dev gate v5e-c120 on prompt_v2 (105x2: valid_all +2.4pp, room_hollow -1.1pp, GATE FAIL -> ship v3-c134)", baseline: 0.8190, value: 0.8429}
 
 # 4. Optimization tracks (unused for ft-inkling)
 optimization:
@@ -89,7 +90,7 @@ finetune:
 # 6. Best-use tracks
 partner:
   used: >-
-    Modal (~$150+: all Halo 1.3.0 SFT runs v1-v5e on 1x H200, CPU streaming PEFT merges, dual-H100 vLLM serving,
+    Modal (~$152: all 8 Halo 1.3.0 SFT runs v1-v5e on 1x H200, CPU streaming PEFT merges, dual-H100 vLLM serving,
     8,600+ on-policy rollouts, multi-seed evals); Nebius Token Factory (~$91: GLM-5.3-Flash rewording & trace
     rewrites, Kimi-K3.1-Pro teacher distillation & VLM judge, 5 open-model leaderboard baselines); OpenRouter
     ($9.65: GPT-6.2 Sol, Gemini 4 Hydrogen, Claude Sonnet 5.5 frontier baselines on the exact 218+90 test suite);
@@ -116,9 +117,12 @@ notes: >-
   Honesty note: primary 3-seed minimal T=1 results for v3-c134 are statistically level with base (all 95%
   paired item-bootstrap CIs cross zero; valid-only VBS-2 is -0.011 vs base; blind human rating on 27 direct
   base-vs-v3 pairs was 6 base / 1 v3 / 20 ties). Secondary T=0 (+3.7pp valid) and effort=low (+5.5pp valid)
-  deltas are positive single-seed signals. Complete results for all runs (v1, v2.1, v2.2, v3-c134, v4-distill,
-  v4.1-c148, v5d-c150, v5e) and both metric-loophole audits are in minecraft_build/artifacts/results.json and
-  the interactive writeup.
+  deltas are positive single-seed signals. Final experiment v5e-c120 (THINK_WEIGHT=0.30 applied equally to
+  thinking body and <|end_message|>) confirmed our think_loss.py patch eliminates v2.2 thinking-length collapse
+  (618 vs 589.5 median words, 0% loops, 60/60 general check) and lifted dev valid_all +2.4pp (0.843 vs 0.819),
+  but failed its pre-registered selective-interior bar (room_hollow 0.300 vs 0.311, outside_valid 0.522 vs 0.533),
+  so per our pre-registered ship rule we ship v3-c134. Complete results for all 8 runs and both metric-loophole
+  audits are in minecraft_build/artifacts/results.json and the interactive writeup.
 limitations: >-
   Single-view isometric images leave rear walls and interiors under-determined; single-seed T=1 validity has
   ~3-5pp sampling variance on 218 items; v3-c134 did not achieve a statistically significant gain on the primary

@@ -17,6 +17,7 @@ import argparse
 import concurrent.futures
 import json
 import os
+import shutil
 import statistics as st
 import sys
 import time
@@ -51,8 +52,8 @@ def _ensure_eval_files(eval_dir: str, hf_repo: str) -> tuple[Path, Path]:
             tok = os.environ.get("HF_TOKEN")
             if tok:
                 req.add_header("Authorization", f"Bearer {tok}")
-            with urllib.request.urlopen(req, timeout=120) as r, open(dest, "wb") as out:
-                out.write(r.read())
+            with urllib.request.urlopen(req, timeout=180) as r, open(dest, "wb") as out:
+                shutil.copyfileobj(r, out)
     return bpath, dpath
 
 
