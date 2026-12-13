@@ -1,0 +1,50 @@
+# v4.1-safe (advisor Q19 option B): v4-distill with syntax-heavy teacher rows pruned (>10 materials, >16 palette, set >30 nums) and ~38% on-policy anchors.
+# Built by build_v4distill.py build --prune --onpolicy selected_onpolicy_relaxed.jsonl (anchors: lines >= 15, fill <= tgt+.22, VBS-2 >= .35).
+# think_loss ON at UNIFORM weight 1.0 on the whole assistant turn (train(..., think_loss=True, think_weight=1.0)).
+# Text attention only, r16/alpha16 (scale 1.0), lr 1.5e-5, warmup 20, cosine, 2.5 epochs, save every ~0.5 epoch.
+# --- Model ---
+model_name_or_path: thinkingmachines/Inkling-2-Mini
+pad_token: "<|endoftext|>"
+moe_balancing: none
+
+# --- LoRA ---
+use_peft: true
+lora_dropout: 0.05
+lora_alpha: 16
+lora_r: 16
+lora_target_modules: '.*(language_model\.layers\.\d+\.self_attn\.(q_proj|k_proj|v_proj|relative_position_bias|o_proj)\.linear)'
+
+# --- Dataset ---
+dataset:
+- data/mc-train/train.jsonl
+conversation_field: messages
+images_field: images  # data URIs paired with the {"type": "image"} placeholders; routes Halo 1.3.0 to its VLM path
+reasoning_effort_field: reasoning_effort
+assistant_message_template: "<|message_model|>"
+test_size: 0.01
+dataset_num_proc: 4
+
+# --- Sequence ---
+packing: false
+max_length: 4224          # rows capped at 4,096 Inkling tokens (build_v4distill.py)
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 16
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+
+# --- Optimizer & LR ---
+learning_rate: 1.5e-05
+lr_scheduler_type: cosine
+warmup_steps: 20
+num_train_epochs: 2.5
+max_steps: 185           # = 2.5 epochs at ~74 steps/epoch; overrides epochs so the last save (185) lands on the final step
+seed: 42
+
+# --- Checkpointing & eval ---
+output_dir: checkpoints/inkling2-mini-mc-v41safe
+save_steps: 37          # ~0.5 epoch at ~1,190 rows (~74 steps per epoch); 2.5 epochs = ~186 steps (set from the final row count)
+save_total_limit: null
+eval_strategy: steps
+eval_steps: 37
+logging_steps: 1

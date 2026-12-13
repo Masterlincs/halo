@@ -1,0 +1,1139 @@
+{
+  "schema": "halo-ft-inkling-mc-v1",
+  "base_model": "thinkingmachines/Inkling-2-Mini",
+  "base_model_revision_v3": "fcd43a4241eb71e9f56f5f4d4bb125438cc613d9",
+  "halo_base_commit": "d18283633f241412d888c2d9a3c3858698be38bd",
+  "halo_image": "public.ecr.aws/whitecircle/halo:hopper-1.3.0",
+  "vllm_image": "public.ecr.aws/whitecircle/halo:vllm-0.34.0rc1.dev1133",
+  "eval_sets": {
+    "test_builds": {
+      "n": 218,
+      "picture": 109,
+      "text": 109,
+      "worlds": [
+        "w14",
+        "w25"
+      ],
+      "source": "VoxHouse3D"
+    },
+    "test_design": {
+      "n": 90,
+      "templated": 60,
+      "open": 30
+    },
+    "dev_gate": {
+      "n_builds": 75,
+      "n_design": 30,
+      "worlds": [
+        "w11",
+        "w20",
+        "w22",
+        "w23",
+        "w24",
+        "w28"
+      ]
+    },
+    "general_check": {
+      "n": 60,
+      "buckets": {
+        "instructions": 15,
+        "maths": 15,
+        "knowledge": 15,
+        "tools": 15
+      },
+      "temperature": 0.0
+    }
+  },
+  "primary_3seed_prompt_v1": {
+    "minimal T=1 (3 seeds)": {
+      "base": {
+        "valid": 0.8547,
+        "vbs2": 0.359,
+        "vbs2_picture": 0.3423,
+        "vbs2_text": 0.3757,
+        "vbs2_valid_only": 0.42,
+        "shape_iou_best": 0.2375
+      },
+      "v3-c134": {
+        "valid": 0.867,
+        "vbs2": 0.3547,
+        "vbs2_picture": 0.3471,
+        "vbs2_text": 0.3622,
+        "vbs2_valid_only": 0.4091,
+        "shape_iou_best": 0.2444
+      },
+      "v41-c148": {
+        "valid": 0.8257,
+        "vbs2": 0.3519,
+        "vbs2_picture": 0.3321,
+        "vbs2_text": 0.3717,
+        "vbs2_valid_only": 0.4262,
+        "shape_iou_best": 0.2251
+      },
+      "v3-c134_minus_base": {
+        "valid_all": [
+          0.0122,
+          -0.0183,
+          0.0428
+        ],
+        "vbs2_all": [
+          -0.0043,
+          -0.0206,
+          0.0117
+        ],
+        "vbs2_picture": [
+          0.0048,
+          -0.016,
+          0.0258
+        ],
+        "vbs2_text": [
+          -0.0135,
+          -0.0367,
+          0.0105
+        ],
+        "sib_all": [
+          0.0069,
+          -0.0043,
+          0.0176
+        ]
+      },
+      "v41-c148_minus_base": {
+        "valid_all": [
+          -0.0291,
+          -0.0642,
+          0.0076
+        ],
+        "vbs2_all": [
+          -0.0071,
+          -0.0267,
+          0.012
+        ],
+        "vbs2_picture": [
+          -0.0102,
+          -0.0338,
+          0.0137
+        ],
+        "vbs2_text": [
+          -0.004,
+          -0.0342,
+          0.0271
+        ],
+        "sib_all": [
+          -0.0124,
+          -0.0245,
+          0.0002
+        ]
+      }
+    },
+    "minimal T=1 seed 0": {
+      "base": {
+        "valid": 0.8853,
+        "vbs2": 0.3747,
+        "vbs2_picture": 0.3626,
+        "vbs2_text": 0.3868,
+        "vbs2_valid_only": 0.4232,
+        "shape_iou_best": 0.2453
+      },
+      "v3-c134": {
+        "valid": 0.8807,
+        "vbs2": 0.3604,
+        "vbs2_picture": 0.3531,
+        "vbs2_text": 0.3678,
+        "vbs2_valid_only": 0.4093,
+        "shape_iou_best": 0.2352
+      },
+      "v41-c148": {
+        "valid": 0.8257,
+        "vbs2": 0.3547,
+        "vbs2_picture": 0.3289,
+        "vbs2_text": 0.3804,
+        "vbs2_valid_only": 0.4295,
+        "shape_iou_best": 0.225
+      },
+      "v3-c134_minus_base": {
+        "valid_all": [
+          -0.0046,
+          -0.0596,
+          0.0505
+        ],
+        "vbs2_all": [
+          -0.0143,
+          -0.0446,
+          0.017
+        ],
+        "vbs2_picture": [
+          -0.0096,
+          -0.0504,
+          0.0301
+        ],
+        "vbs2_text": [
+          -0.0189,
+          -0.0658,
+          0.0281
+        ],
+        "sib_all": [
+          -0.0101,
+          -0.0333,
+          0.0127
+        ]
+      },
+      "v41-c148_minus_base": {
+        "valid_all": [
+          -0.0596,
+          -0.1193,
+          0
+        ],
+        "vbs2_all": [
+          -0.02,
+          -0.0534,
+          0.0131
+        ],
+        "vbs2_picture": [
+          -0.0338,
+          -0.073,
+          0.0053
+        ],
+        "vbs2_text": [
+          -0.0063,
+          -0.0593,
+          0.0471
+        ],
+        "sib_all": [
+          -0.0203,
+          -0.0424,
+          0.0013
+        ]
+      }
+    },
+    "minimal T=0 (seed 0)": {
+      "base": {
+        "valid": 0.867,
+        "vbs2": 0.3625,
+        "vbs2_picture": 0.34,
+        "vbs2_text": 0.3849,
+        "vbs2_valid_only": 0.4181,
+        "shape_iou_best": 0.242
+      },
+      "v3-c134": {
+        "valid": 0.9037,
+        "vbs2": 0.377,
+        "vbs2_picture": 0.3737,
+        "vbs2_text": 0.3803,
+        "vbs2_valid_only": 0.4172,
+        "shape_iou_best": 0.2501
+      },
+      "v3-c134_minus_base": {
+        "valid_all": [
+          0.0367,
+          -0.0183,
+          0.0917
+        ],
+        "vbs2_all": [
+          0.0145,
+          -0.0139,
+          0.0421
+        ],
+        "vbs2_picture": [
+          0.0337,
+          -0.0064,
+          0.0744
+        ],
+        "vbs2_text": [
+          -0.0047,
+          -0.0434,
+          0.0339
+        ],
+        "sib_all": [
+          0.0081,
+          -0.012,
+          0.0284
+        ]
+      }
+    },
+    "effort low (seed 0)": {
+      "base": {
+        "valid": 0.8349,
+        "vbs2": 0.3515,
+        "vbs2_picture": 0.3213,
+        "vbs2_text": 0.3818,
+        "vbs2_valid_only": 0.4211,
+        "shape_iou_best": 0.2381
+      },
+      "v3-c134": {
+        "valid": 0.8899,
+        "vbs2": 0.3705,
+        "vbs2_picture": 0.3602,
+        "vbs2_text": 0.3808,
+        "vbs2_valid_only": 0.4163,
+        "shape_iou_best": 0.2536
+      },
+      "v3-c134_minus_base": {
+        "valid_all": [
+          0.055,
+          -0.0046,
+          0.1147
+        ],
+        "vbs2_all": [
+          0.0189,
+          -0.0124,
+          0.0503
+        ],
+        "vbs2_picture": [
+          0.0389,
+          -0.0058,
+          0.0856
+        ],
+        "vbs2_text": [
+          -0.001,
+          -0.0447,
+          0.0413
+        ],
+        "sib_all": [
+          0.0155,
+          -0.0053,
+          0.0366
+        ]
+      }
+    }
+  },
+  "design_and_valid_only_cis": {
+    "design": {
+      "base": {
+        "valid": 0.7926,
+        "quality": 0.7117,
+        "props_frac": 0.7226
+      },
+      "v3-c134": {
+        "valid": 0.8111,
+        "quality": 0.7333,
+        "props_frac": 0.7623
+      },
+      "v3-c134_minus_base": {
+        "valid": [
+          0.0185,
+          -0.0481,
+          0.0815
+        ],
+        "quality": [
+          0.0216,
+          -0.0398,
+          0.0822
+        ],
+        "props_frac": [
+          0.0397,
+          -0.0231,
+          0.1018
+        ]
+      },
+      "v41-c148": {
+        "valid": 0.7333,
+        "quality": 0.6638,
+        "props_frac": 0.6794
+      },
+      "v41-c148_minus_base": {
+        "valid": [
+          -0.0593,
+          -0.1296,
+          0.0111
+        ],
+        "quality": [
+          -0.0479,
+          -0.1176,
+          0.0206
+        ],
+        "props_frac": [
+          -0.0432,
+          -0.1162,
+          0.0286
+        ]
+      }
+    },
+    "valid_only": {
+      "base": 0.42,
+      "v3-c134": 0.4091,
+      "v3-c134_minus_base": [
+        -0.0109,
+        -0.0226,
+        0.001
+      ],
+      "v3-c134_minus_base_both_valid": [
+        -0.01,
+        -0.0228,
+        0.0027,
+        498
+      ],
+      "v41-c148": 0.4262,
+      "v41-c148_minus_base": [
+        0.0062,
+        -0.0067,
+        0.0191
+      ],
+      "v41-c148_minus_base_both_valid": [
+        0.0024,
+        -0.0107,
+        0.0152,
+        476
+      ]
+    }
+  },
+  "baselines_leaderboard_vbs2": [
+    {
+      "model": "GPT-6.2 Sol",
+      "valid": "0.991",
+      "VBS-2": "0.564",
+      "VBS-2 pic": "0.610",
+      "VBS-2 text": "0.517",
+      "VBS-2 valid-only": "0.569",
+      "Render-Embed": "0.612",
+      "RE pic": "0.736",
+      "RE text": "0.489"
+    },
+    {
+      "model": "Gemini 4 Hydrogen",
+      "valid": "0.945",
+      "VBS-2": "0.530",
+      "VBS-2 pic": "0.572",
+      "VBS-2 text": "0.489",
+      "VBS-2 valid-only": "0.561",
+      "Render-Embed": "0.579",
+      "RE pic": "0.691",
+      "RE text": "0.468"
+    },
+    {
+      "model": "Kimi-K3.1-Pro",
+      "valid": "0.963",
+      "VBS-2": "0.486",
+      "VBS-2 pic": "0.493",
+      "VBS-2 text": "0.479",
+      "VBS-2 valid-only": "0.504",
+      "Render-Embed": "nan",
+      "RE pic": "nan",
+      "RE text": "nan"
+    },
+    {
+      "model": "GLM-5.4",
+      "valid": "0.881",
+      "VBS-2": "0.390",
+      "VBS-2 pic": "0.348",
+      "VBS-2 text": "0.431",
+      "VBS-2 valid-only": "0.442",
+      "Render-Embed": "0.442",
+      "RE pic": "0.483",
+      "RE text": "0.401"
+    },
+    {
+      "model": "Inkling-2-Mini base",
+      "valid": "0.885",
+      "VBS-2": "0.375",
+      "VBS-2 pic": "0.363",
+      "VBS-2 text": "0.387",
+      "VBS-2 valid-only": "0.423",
+      "Render-Embed": "0.434",
+      "RE pic": "0.498",
+      "RE text": "0.370"
+    },
+    {
+      "model": "Sonnet 5.5",
+      "valid": "0.794",
+      "VBS-2": "0.372",
+      "VBS-2 pic": "0.395",
+      "VBS-2 text": "0.348",
+      "VBS-2 valid-only": "0.468",
+      "Render-Embed": "nan",
+      "RE pic": "nan",
+      "RE text": "nan"
+    },
+    {
+      "model": "Qwen3.8-27B",
+      "valid": "0.881",
+      "VBS-2": "0.367",
+      "VBS-2 pic": "0.354",
+      "VBS-2 text": "0.381",
+      "VBS-2 valid-only": "0.417",
+      "Render-Embed": "nan",
+      "RE pic": "nan",
+      "RE text": "nan"
+    },
+    {
+      "model": "v3-c134 (ours)",
+      "valid": "0.881",
+      "VBS-2": "0.360",
+      "VBS-2 pic": "0.353",
+      "VBS-2 text": "0.368",
+      "VBS-2 valid-only": "0.409",
+      "Render-Embed": "0.422",
+      "RE pic": "0.492",
+      "RE text": "0.353"
+    },
+    {
+      "model": "DeepSeek-V4.1-Flash",
+      "valid": "0.587",
+      "VBS-2": "0.256",
+      "VBS-2 pic": "0.091",
+      "VBS-2 text": "0.421",
+      "VBS-2 valid-only": "0.436",
+      "Render-Embed": "nan",
+      "RE pic": "nan",
+      "RE text": "nan"
+    },
+    {
+      "model": "Inkling-2-Small",
+      "valid": "0.541",
+      "VBS-2": "0.233",
+      "VBS-2 pic": "0.180",
+      "VBS-2 text": "0.285",
+      "VBS-2 valid-only": "0.430",
+      "Render-Embed": "nan",
+      "RE pic": "nan",
+      "RE text": "nan"
+    },
+    {
+      "model": "solid-box oracle",
+      "valid": "1.000",
+      "VBS-2": "0.163",
+      "VBS-2 pic": "0.164",
+      "VBS-2 text": "0.163",
+      "VBS-2 valid-only": "0.163",
+      "Render-Embed": "0.149",
+      "RE pic": "0.154",
+      "RE text": "0.144"
+    }
+  ],
+  "baselines_leaderboard_raw": [
+    {
+      "model": "Qwen/Qwen3.8-27B",
+      "valid": "0.881",
+      "shape IoU picture": "0.236",
+      "shape IoU text": "0.241",
+      "materials": "0.189",
+      "text props": "0.867",
+      "design valid": "0.778",
+      "design asked-for": "0.719",
+      "design quality": "0.701",
+      "req errors": "0",
+      "hit 8k tokens": "7",
+      "$": "3.14"
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "valid": "0.794",
+      "shape IoU picture": "0.273",
+      "shape IoU text": "0.181",
+      "materials": "0.211",
+      "text props": "0.737",
+      "design valid": "0.733",
+      "design asked-for": "0.716",
+      "design quality": "0.683",
+      "req errors": "0",
+      "hit 8k tokens": "0",
+      "$": "2.15"
+    },
+    {
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "valid": "0.587",
+      "shape IoU picture": "0.058",
+      "shape IoU text": "0.256",
+      "materials": "0.149",
+      "text props": "0.962",
+      "design valid": "0.567",
+      "design asked-for": "0.541",
+      "design quality": "0.523",
+      "req errors": "0",
+      "hit 8k tokens": "88",
+      "$": "2.14"
+    },
+    {
+      "model": "google/gemini-4-hydrogen",
+      "valid": "0.945",
+      "shape IoU picture": "0.369",
+      "shape IoU text": "0.262",
+      "materials": "0.331",
+      "text props": "0.963",
+      "design valid": "0.922",
+      "design asked-for": "0.910",
+      "design quality": "0.876",
+      "req errors": "0",
+      "hit 8k tokens": "0",
+      "$": "4.99"
+    },
+    {
+      "model": "moonshotai/Kimi-K3.1-Pro",
+      "valid": "0.963",
+      "shape IoU picture": "0.266",
+      "shape IoU text": "0.255",
+      "materials": "0.287",
+      "text props": "0.967",
+      "design valid": "0.822",
+      "design asked-for": "0.788",
+      "design quality": "0.777",
+      "req errors": "0",
+      "hit 8k tokens": "0",
+      "$": "5.57"
+    },
+    {
+      "model": "openai/gpt-6.2-sol",
+      "valid": "0.991",
+      "shape IoU picture": "0.261",
+      "shape IoU text": "0.289",
+      "materials": "0.366",
+      "text props": "0.981",
+      "design valid": "0.967",
+      "design asked-for": "0.898",
+      "design quality": "0.910",
+      "req errors": "0",
+      "hit 8k tokens": "0",
+      "$": "2.52"
+    },
+    {
+      "model": "thinkingmachines/Inkling-2-Small",
+      "valid": "0.541",
+      "shape IoU picture": "0.087",
+      "shape IoU text": "0.191",
+      "materials": "0.141",
+      "text props": "0.647",
+      "design valid": "0.544",
+      "design asked-for": "0.475",
+      "design quality": "0.495",
+      "req errors": "0",
+      "hit 8k tokens": "0",
+      "$": "0.31"
+    },
+    {
+      "model": "zai-org/GLM-5.4",
+      "valid": "0.881",
+      "shape IoU picture": "0.198",
+      "shape IoU text": "0.237",
+      "materials": "0.217",
+      "text props": "0.896",
+      "design valid": "0.767",
+      "design asked-for": "0.694",
+      "design quality": "0.711",
+      "req errors": "0",
+      "hit 8k tokens": "0",
+      "$": "1.39"
+    },
+    {
+      "model": "solid box at the target's exact size (oracle reference)",
+      "valid": "1.000",
+      "shape IoU picture": "0.340",
+      "shape IoU text": "0.327",
+      "materials": "0.098",
+      "text props": "0.716",
+      "design valid": "",
+      "design asked-for": "",
+      "design quality": "",
+      "req errors": "",
+      "hit 8k tokens": "",
+      "$": ""
+    }
+  ],
+  "human_eval_75_pairs": {
+    "H30_code": "H30:AABBBBATTABABBBBTATTBTATTTBTBT",
+    "H30_counts": {
+      "A": 7,
+      "B": 12,
+      "T": 11
+    },
+    "agreement": {
+      "iou": {
+        "H45": [
+          9,
+          18
+        ],
+        "H30": [
+          10,
+          19
+        ],
+        "combined": [
+          19,
+          37
+        ],
+        "wilson95": [
+          0.359,
+          0.666
+        ]
+      },
+      "vbs1": {
+        "H45": [
+          11,
+          18
+        ],
+        "H30": [
+          14,
+          19
+        ],
+        "combined": [
+          25,
+          37
+        ],
+        "wilson95": [
+          0.515,
+          0.804
+        ]
+      },
+      "vbs2": {
+        "H45": [
+          13,
+          18
+        ],
+        "H30": [
+          12,
+          19
+        ],
+        "combined": [
+          25,
+          37
+        ],
+        "wilson95": [
+          0.515,
+          0.804
+        ]
+      },
+      "render_embed": {
+        "H45": [
+          11,
+          18
+        ],
+        "H30": [
+          11,
+          19
+        ],
+        "combined": [
+          22,
+          37
+        ],
+        "wilson95": [
+          0.435,
+          0.737
+        ]
+      }
+    },
+    "model_wlt": {
+      "Sonnet 5.5": [
+        6,
+        1,
+        1
+      ],
+      "base": [
+        8,
+        8,
+        25
+      ],
+      "Gemini 4 Hydrogen": [
+        2,
+        1,
+        3
+      ],
+      "Kimi-K3.1-Pro": [
+        4,
+        2,
+        6
+      ],
+      "GPT-6.2 Sol": [
+        7,
+        1,
+        7
+      ],
+      "v3-c134": [
+        3,
+        11,
+        24
+      ],
+      "Qwen3.8-27B": [
+        3,
+        8,
+        5
+      ],
+      "GLM-5.4": [
+        4,
+        5,
+        5
+      ]
+    },
+    "base_vs_v3_direct_all75": [
+      6,
+      1,
+      20
+    ]
+  },
+  "loopholes": {
+    "loophole_1_shape_iou_solid_box": {
+      "solid_box_oracle_iou": 0.34,
+      "base_inkling_iou": 0.238,
+      "solid_box_oracle_vbs2": 0.163,
+      "base_inkling_vbs2": 0.375
+    },
+    "loophole_2_vbs2_hidden_interior_hollowing_raw": [
+      "base 218 VBS-2 0.375 hollowed 0.425 outside-only 0.546",
+      "v3 218 VBS-2 0.36 hollowed 0.419 outside-only 0.537",
+      "v41 218 VBS-2 0.355 hollowed 0.396 outside-only 0.506",
+      "Sol 218 VBS-2 0.564 hollowed 0.558 outside-only 0.679"
+    ],
+    "loophole_2_vbs2_hidden_interior_hollowing": {
+      "base": {
+        "original": 0.375,
+        "hollowed": 0.425,
+        "outside_only": 0.546
+      },
+      "v3-c134": {
+        "original": 0.36,
+        "hollowed": 0.419,
+        "outside_only": 0.537
+      },
+      "v41-c148": {
+        "original": 0.355,
+        "hollowed": 0.396,
+        "outside_only": 0.506
+      },
+      "gpt-6.2-sol": {
+        "original": 0.564,
+        "hollowed": 0.558,
+        "outside_only": 0.679
+      }
+    }
+  },
+  "door_prompt_ablation_300": {
+    "n_prompts": 300,
+    "stored_draws_old": 900,
+    "half_door_old": 0.098,
+    "half_door_new": 0.007,
+    "relative_drop": 0.93,
+    "relative_drop_ci95": [
+      0.82,
+      1.0
+    ],
+    "valid_old": 0.756,
+    "valid_new": 0.797,
+    "valid_diff_ci95": [
+      -0.01,
+      0.093
+    ],
+    "raw_summary": [
+      "prompts 300 request errors 0 stored draws 900",
+      "half-door: old 0.098 new 0.007 diff -0.091 [-0.113,-0.069] relative drop 0.93 [0.82,1.00]",
+      "valid: old 0.756 new 0.797 diff +0.041 [-0.010,+0.093] relative drop -0.05 [-0.12,0.01]",
+      "invented block: old 0.050 new 0.053 diff +0.003 [-0.024,+0.032] relative drop -0.07 [-0.73,0.43]"
+    ]
+  },
+  "prompting_gate_80_dev": {
+    "base": {
+      "n": 50,
+      "valid": 0.86,
+      "vbs2": 0.303,
+      "outside": 0.467,
+      "outside_valid_only": 0.543,
+      "floating_valid": 0.026,
+      "n_hollow": 34,
+      "room_hollow": 0.412,
+      "room_hollow_valid": 0.483,
+      "n_solid": 16,
+      "room_solid": 0.062
+    },
+    "base+prompt": {
+      "n": 50,
+      "valid": 0.9,
+      "vbs2": 0.35,
+      "outside": 0.5,
+      "outside_valid_only": 0.555,
+      "floating_valid": 0.006,
+      "n_hollow": 34,
+      "room_hollow": 0.529,
+      "room_hollow_valid": 0.6,
+      "n_solid": 16,
+      "room_solid": 0.25
+    },
+    "design_base": {
+      "n": 30,
+      "valid": 0.933,
+      "quality": 0.828,
+      "props": 0.83
+    },
+    "design_prompt": {
+      "n": 30,
+      "valid": 0.867,
+      "quality": 0.672,
+      "props": 0.744
+    },
+    "delta_room_hollow": [
+      0.118,
+      0,
+      0.265
+    ],
+    "delta_room_solid": [
+      0.188,
+      -0.062,
+      0.438
+    ],
+    "delta_valid": [
+      0.04,
+      -0.08,
+      0.14
+    ],
+    "delta_vbs2": [
+      0.046,
+      -0.001,
+      0.094
+    ],
+    "delta_outside": [
+      0.032,
+      -0.025,
+      0.09
+    ],
+    "route": "UNCOVERED by the rule"
+  },
+  "v5d_dev_gate_105x2": {
+    "base": {
+      "valid_all": 0.819047619047619,
+      "valid_builds": 0.8,
+      "valid_design": 0.8666666666666667,
+      "room_hollow": 0.3111111111111111,
+      "room_solid": 0.15,
+      "outside_valid": 0.5333572222222223,
+      "floating": 0.009470080338874247,
+      "design_quality": 0.7274666666666667,
+      "design_props": 0.8237483333333333,
+      "vbs2": 0.294276,
+      "shape_iou": 0.21920844454708385,
+      "outside_all": 0.4266857777777778,
+      "bad": 0,
+      "think_words_median": 589.5
+    },
+    "v5": {
+      "valid_all": 0.8380952380952381,
+      "valid_builds": 0.8,
+      "valid_design": 0.9333333333333333,
+      "room_hollow": 0.3,
+      "room_solid": 0.11666666666666667,
+      "outside_valid": 0.5347011111111112,
+      "floating": 0.006693865179962002,
+      "design_quality": 0.7826833333333333,
+      "design_props": 0.87091,
+      "vbs2": 0.285872,
+      "shape_iou": 0.21915263143178745,
+      "outside_all": 0.4277608888888889,
+      "bad": 0,
+      "think_words_median": 608.0
+    },
+    "diff": {
+      "valid_all": 0.01904761904761909,
+      "valid_builds": 0.0,
+      "valid_design": 0.06666666666666665,
+      "room_hollow": -0.011111111111111127,
+      "room_solid": -0.033333333333333326,
+      "outside_valid": 0.0013438888888889222,
+      "floating": -0.0027762151589122448,
+      "design_quality": 0.05521666666666658,
+      "design_props": 0.04716166666666666,
+      "vbs2": -0.008403999999999967,
+      "shape_iou": -5.581311529639921e-05,
+      "outside_all": 0.0010751111111111378,
+      "bad": 0,
+      "think_words_median": 18.5,
+      "hollow_minus_solid": 0.0222222222222222
+    },
+    "ci": {
+      "valid_all": [
+        -0.03809523809523807,
+        0.08095238095238089
+      ],
+      "valid_builds": [
+        -0.07333333333333325,
+        0.06666666666666665
+      ],
+      "valid_design": [
+        -0.033333333333333326,
+        0.19999999999999996
+      ],
+      "room_hollow": [
+        -0.10869565217391308,
+        0.08333333333333331
+      ],
+      "room_solid": [
+        -0.15517241379310345,
+        0.07407407407407407
+      ],
+      "outside_valid": [
+        -0.015096489490105003,
+        0.016518732078853127
+      ],
+      "floating": [
+        -0.008249589142037042,
+        0.0014014702093320518
+      ],
+      "design_quality": [
+        -0.050866666666666616,
+        0.18923333333333336
+      ],
+      "design_props": [
+        -0.05694500000000002,
+        0.17936166666666664
+      ],
+      "vbs2": [
+        -0.03987799999999997,
+        0.021541333333333357
+      ],
+      "shape_iou": [
+        -0.02474428092074188,
+        0.022625336162843984
+      ],
+      "outside_all": [
+        -0.03952122222222221,
+        0.03672744444444448
+      ],
+      "bad": [
+        0,
+        0
+      ],
+      "think_words_median": [
+        -42.0,
+        59.5
+      ],
+      "hollow_minus_solid": [
+        -0.12316715542521997,
+        0.17914244186046513
+      ]
+    },
+    "general": {
+      "base": {
+        "overall": 1,
+        "instructions": 1,
+        "maths": 1,
+        "knowledge": 1,
+        "tools": 1
+      },
+      "v5": {
+        "overall": 1,
+        "instructions": 1,
+        "maths": 1,
+        "knowledge": 1,
+        "tools": 1
+      }
+    },
+    "rule": {
+      "1a room hollow >= +.25": false,
+      "1b room solid <= +.08": true,
+      "1c difference >= +.20": false,
+      "2a valid pooled >= base": true,
+      "2b valid builds >= base": true,
+      "2c valid design >= base-.02": true,
+      "3a outside >= base-.01": true,
+      "3b floating <= base+.01": true,
+      "3c design quality >= base-.01": true,
+      "4a thinking >= 300 words": true,
+      "4b loops+caps <= base+.02": true,
+      "5a general overall >= base-.05": true,
+      "5b no bucket drop > .10": true
+    },
+    "n": [
+      150,
+      60
+    ]
+  },
+  "v5e_dev_gates": {},
+  "general_capability_60": {
+    "base": {
+      "n": 60,
+      "overall": 1.0,
+      "instructions": 1.0,
+      "maths": 1.0,
+      "knowledge": 1.0,
+      "tools": 1.0
+    },
+    "v3-c134": {
+      "n": 60,
+      "overall": 1.0,
+      "instructions": 1.0,
+      "maths": 1.0,
+      "knowledge": 1.0,
+      "tools": 1.0
+    },
+    "v5d-c150": {
+      "n": 60,
+      "overall": 1.0,
+      "instructions": 1.0,
+      "maths": 1.0,
+      "knowledge": 1.0,
+      "tools": 1.0
+    }
+  },
+  "adapter_norms": [
+    "mc-v3rft2 modules 120 total ||BA|| 0.2065 nan False",
+    "mc-v41safe modules 120 total ||BA|| 0.5359 nan False",
+    "mc-v5d modules 120 total ||BA|| 0.3959 nan False"
+  ],
+  "training_runs": [
+    {
+      "id": "v1",
+      "method": "SFT (effort=none, no thinking)",
+      "rows": 6980,
+      "steps": 864,
+      "lora": "r16/a32 lr=1e-4",
+      "result": "valid 0.287 vs base 0.800 (thinking off destroys accuracy)"
+    },
+    {
+      "id": "v2.1",
+      "method": "SFT (templated plans + merger LoRA)",
+      "rows": 3861,
+      "steps": 100,
+      "lora": "r16/a32 lr=4e-5",
+      "result": "cancelled at step 115: dev valid 0.325, repetition loops"
+    },
+    {
+      "id": "v2.2",
+      "method": "SFT (prose plans, think_weight=0.2, <|end_message|> bug)",
+      "rows": 3839,
+      "steps": 200,
+      "lora": "r16/a16 lr=2e-5",
+      "result": "cancelled: thinking collapsed 564 -> 41 words"
+    },
+    {
+      "id": "v3-c134",
+      "method": "On-policy BoN RFT (shape IoU selected)",
+      "rows": 1068,
+      "steps": 134,
+      "lora": "r16/a16 lr=2.5e-5",
+      "result": "3-seed level with base (valid 0.867 vs 0.855, VBS-2 0.355 vs 0.359); low +5.5pp valid, T=0 +3.7pp valid; general 60/60"
+    },
+    {
+      "id": "v4-distill",
+      "method": "Kimi-K3.1-Pro + GLM thinking rewrite",
+      "rows": 1182,
+      "steps": 111,
+      "lora": "r32/a32 lr=2e-5",
+      "result": "cancelled: dev valid-only VBS-2 0.388 (+8.5pp) but valid dropped 0.833 -> 0.667"
+    },
+    {
+      "id": "v4.1-c148",
+      "method": "Pruned Kimi + 38% on-policy anchors",
+      "rows": 1188,
+      "steps": 148,
+      "lora": "r16/a16 lr=1.5e-5",
+      "result": "3-seed valid-only VBS-2 0.426 vs base 0.420, but valid 0.826 vs 0.855 and design valid 0.733 vs 0.793"
+    },
+    {
+      "id": "v5d-c150",
+      "method": "Selective interiors + repairs on prompt_v2 (uniform weight)",
+      "rows": 976,
+      "steps": 150,
+      "lora": "r16/a16 lr=2.5e-5",
+      "result": "dev gate fail on rooms (0.300 vs 0.311): carve was 0.6% of trained tokens, eval_loss flat 0.688->0.686; general 60/60"
+    }
+  ],
+  "platforms_used": {
+    "modal": {
+      "role": "Serverless H200 SFT training, CPU streaming PEFT merges, dual-H100 vLLM serving & 3-seed evals",
+      "spend_usd_through_v5d": 146.86
+    },
+    "nebius": {
+      "role": "Token Factory: GLM-5.3-Flash prompt rewording & trace rewrites, Kimi-K3.1-Pro teacher distillation & VLM judge, 5 open-model baselines",
+      "spend_usd_est": 91.0
+    },
+    "openrouter": {
+      "role": "Frontier VLM baselines (Claude Sonnet 5.5, GPT-6.2 Sol, Gemini 4 Hydrogen)",
+      "spend_usd": 9.65
+    },
+    "lovable": {
+      "role": "Interactive results showcase, side-by-side build comparison viewer, metric-loophole lab, and public writeup"
+    }
+  }
+}

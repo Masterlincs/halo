@@ -1,0 +1,49 @@
+# v3-rft (advisor 2026-12-10, after the v2.2 thinking-length collapse): on-policy best-of-N RFT. Every row is one
+# verbatim base rollout at minimal (its own thinking + its own code), filtered by the verifier (build_rft.py).
+# think_loss ON at UNIFORM weight 1.0 on the whole assistant turn (train(..., think_loss=True, think_weight=1.0)).
+# Text attention only, r16/alpha16, lr 2.5e-5, warmup 10, cosine, 2 epochs (134 steps); ckpts 67 + 134 (advisor Q9 answer).
+# --- Model ---
+model_name_or_path: thinkingmachines/Inkling-2-Mini
+pad_token: "<|endoftext|>"
+moe_balancing: none
+
+# --- LoRA ---
+use_peft: true
+lora_dropout: 0.05
+lora_alpha: 16
+lora_r: 16
+lora_target_modules: '.*(language_model\.layers\.\d+\.self_attn\.(q_proj|k_proj|v_proj|relative_position_bias|o_proj)\.linear)'
+
+# --- Dataset ---
+dataset:
+- data/mc-train/train.jsonl
+conversation_field: messages
+images_field: images  # data URIs paired with the {"type": "image"} placeholders; routes Halo 1.3.0 to its VLM path
+reasoning_effort_field: reasoning_effort
+assistant_message_template: "<|message_model|>"
+test_size: 0.01
+dataset_num_proc: 4
+
+# --- Sequence ---
+packing: false
+max_length: 3328          # rows capped at 3,200 tokens (build_rft.py)
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 16
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+
+# --- Optimizer & LR ---
+learning_rate: 2.5e-05
+lr_scheduler_type: cosine
+warmup_steps: 10
+num_train_epochs: 2.0
+seed: 42
+
+# --- Checkpointing & eval ---
+output_dir: checkpoints/inkling2-mini-mc-v3rft
+save_steps: 67          # = ckpt-67 (1 epoch) + ckpt-134 (final)
+save_total_limit: null
+eval_strategy: steps
+eval_steps: 67
+logging_steps: 1

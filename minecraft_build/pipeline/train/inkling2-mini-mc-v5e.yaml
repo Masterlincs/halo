@@ -1,0 +1,55 @@
+# v5e (hybrid, Opus 5.5 reviewed): Exterior Visual Detail + Prompt Fidelity + Selective Playable Interiors on prompt_v2.md.
+# Fresh LoRA from base Inkling-2-Mini. 978 rows built by build_v5e.py --out data_v5e --prompt prompt_v2.md
+# --teacher-src data_v41safe --max-teacher 120 --anchors 800 --solid-share 0.30 --max-solid-per-prompt 3:
+#   - 12.3% (120 rows) ultra-compact Kimi teacher HOUSE rows (med 29 lines, pal<=10, outside .772, VBS-2 .675; <=25% code tokens)
+#   - 28.1% (275 rows: 224 house + 51 design) clean SOLID-target negatives (0 rooms, 0 'fill .')
+#   - 59.6% on-policy hollow houses, hollow designs, and clean block_name/option repairs (0 long_symbol mismatches, 0 leakage)
+# think_loss ON with THINK_WEIGHT=0.30 (equal draw on thinking body AND <|end_message|> -> zero collapse bias),
+# THINK_FOCUS_FILL_DOT=0 (no carving bias on solid targets), full weight 1.0 on code block.
+# Ship rule: runs/v5e/SHIP_RULE_v5e.md.
+# --- Model ---
+model_name_or_path: thinkingmachines/Inkling-2-Mini
+pad_token: "<|endoftext|>"
+moe_balancing: none
+
+# --- LoRA (text attention only, r16/alpha16 -> scale 1.0, Opus 5.5 recommended) ---
+use_peft: true
+lora_dropout: 0.05
+lora_alpha: 16
+lora_r: 16
+lora_target_modules: '.*(language_model\.layers\.\d+\.self_attn\.(q_proj|k_proj|v_proj|relative_position_bias|o_proj)\.linear)'
+
+# --- Dataset ---
+dataset:
+- data/mc-train/train.jsonl
+conversation_field: messages
+images_field: images
+reasoning_effort_field: reasoning_effort
+assistant_message_template: "<|message_model|>"
+test_size: 0.01
+dataset_num_proc: 4
+
+# --- Sequence ---
+packing: false
+max_length: 4224          # rows capped at 3,950 Inkling tokens (build_v5e.py)
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 16
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+
+# --- Optimizer & LR ---
+learning_rate: 4.0e-05
+lr_scheduler_type: cosine
+warmup_steps: 12
+num_train_epochs: 2.0
+max_steps: 120            # = 2.0 epochs at ~60.5 steps/epoch (968 train rows / 16)
+seed: 42
+
+# --- Checkpointing & eval ---
+output_dir: checkpoints/inkling2-mini-mc-v5e
+save_steps: 30            # 0.5 epoch: 30 (0.5), 60 (1.0), 90 (1.5), 120 (2.0 final)
+save_total_limit: null
+eval_strategy: steps
+eval_steps: 30
+logging_steps: 1
