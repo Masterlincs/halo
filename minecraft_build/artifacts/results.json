@@ -1314,9 +1314,6 @@
     "openrouter": {
       "role": "Frontier VLM baselines (Claude Sonnet 5.5, GPT-6.2 Sol, Gemini 4 Hydrogen)",
       "spend_usd": 9.65
-    },
-    "lovable": {
-      "role": "Interactive results showcase, side-by-side build comparison viewer, metric-loophole lab, and public writeup"
     }
   }
 }

@@ -7,7 +7,6 @@ partner_tracks:
   - "modal"
   - "nebius"
   - "openrouter"
-  - "lovable"
 title: "Zero-leakage 3D Minecraft voxel benchmark, Halo 1.3.0 thinking-loss patch, and Inkling-2-Mini post-training"
 description: >-
   Post-trained thinkingmachines/Inkling-2-Mini with Halo 1.3.0 (LoRA r16/alpha16 on text attention) to generate
@@ -93,9 +92,7 @@ partner:
     Modal (~$152: all 8 Halo 1.3.0 SFT runs v1-v5e on 1x H200, CPU streaming PEFT merges, dual-H100 vLLM serving,
     8,600+ on-policy rollouts, multi-seed evals); Nebius Token Factory (~$91: GLM-5.3-Flash rewording & trace
     rewrites, Kimi-K3.1-Pro teacher distillation & VLM judge, 5 open-model leaderboard baselines); OpenRouter
-    ($9.65: GPT-6.2 Sol, Gemini 4 Hydrogen, Claude Sonnet 5.5 frontier baselines on the exact 218+90 test suite);
-    Lovable (interactive public writeup, 16-build side-by-side comparison explorer, metric-loophole lab, and
-    8-model leaderboard).
+    ($9.65: GPT-6.2 Sol, Gemini 4 Hydrogen, Claude Sonnet 5.5 frontier baselines on the exact 218+90 test suite).
   url: "https://huggingface.co/spaces/masterlincs/halo-minecraft-inkling"
   video: ""
 

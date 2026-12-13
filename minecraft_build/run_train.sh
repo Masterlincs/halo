@@ -21,7 +21,7 @@ if [ ! -f data/mc-train/train.jsonl ]; then
   python -c "
 import shutil
 from huggingface_hub import hf_hub_download
-p = hf_hub_download(repo_id='${HF_DATA_REPO}', filename='train.jsonl', repo_type='dataset')
+p = hf_hub_download(repo_id='${HF_DATA_REPO}', filename='train/train.jsonl', repo_type='dataset')
 shutil.copyfile(p, 'data/mc-train/train.jsonl')
 print('[run_train.sh] Ready: data/mc-train/train.jsonl')
 "
