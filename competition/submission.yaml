@@ -84,7 +84,7 @@ finetune:
     - "openrouter: anthropic/claude-sonnet-5.5 (frontier baseline)"
   eval_command: "VLLM_SERVER_URL=http://127.0.0.1:8000/v1 bash minecraft_build/run_eval.sh --model <model> --seeds 0,1,2 --fresh-items 20 --out /tmp/halo_eval"
   eval_data: "https://huggingface.co/datasets/masterlincs/halo-minecraft-eval"
-  post: ""
+  post: "https://x.com/Lincoln_VW/status/2132284184299254230"
 
 # 6. Best-use tracks
 partner:
@@ -97,7 +97,7 @@ partner:
   video: ""
 
 # 7. Which submission is judged, and the rest
-final_review: false
+final_review: true
 trajectories: []
 builds_on:
   - "https://github.com/whitecircle/halo (Halo 1.3.0, commit d18283633f241412d888c2d9a3c3858698be38bd)"
